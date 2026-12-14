@@ -37,7 +37,7 @@ func dumpf(tb TB, valueFormat string, value any, format string, args ...any) fmt
 	return stringer(func() string {
 		tb.Helper()
 
-		v := fmt.Sprintf(valueFormat, value, Dump(tb, value))
+		v := fmt.Sprintf(valueFormat, value, dump(tb, value))
 		a := fmt.Sprintf(format, args...)
 
 		return strings.TrimRight(v+a, "\n")
@@ -64,8 +64,8 @@ func msgDiff(tb TB, format string, actual any, expected any) stringer {
 		tb.Helper()
 
 		args := []any{
-			actual, Dump(tb, actual),
-			expected, Dump(tb, expected),
+			actual, dump(tb, actual),
+			expected, dump(tb, expected),
 			Diff(tb, "actual", actual, "expected", expected),
 		}
 

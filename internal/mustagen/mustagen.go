@@ -70,6 +70,7 @@ func main() {
 	for _, srcFile := range []string{
 		"errors.go",
 		"funcs.go",
+		"json.go",
 		"values.go",
 		"zeroes.go",
 	} {
@@ -83,6 +84,7 @@ func main() {
 		"errors_test.go",
 		"funcs_examples_test.go",
 		"funcs_test.go",
+		"json_test.go",
 		"values_examples_test.go",
 		"values_test.go",
 		"zeroes_examples_test.go",

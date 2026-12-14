@@ -218,7 +218,7 @@ func PanicSatisfyf[A any](tb TB, predicate func(_ A) bool, f func(), format stri
 
 			s := fmt.Sprintf(
 				"actual panic value is not of type %s, but:\nactual: %s\n%s",
-				reflect.TypeFor[A](), Dump(tb, r), fmt.Sprintf(format, args...),
+				reflect.TypeFor[A](), dump(tb, r), fmt.Sprintf(format, args...),
 			)
 			return strings.TrimRight(s, "\n")
 		})
