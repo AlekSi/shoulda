@@ -48,6 +48,20 @@ func defaultDump(tb TB, v any) string {
 	return fmt.Sprintf("%s (%T)", defaultDumpConfig.Sdump(v), v)
 }
 
+// dumped holds the [Dump] representation of some value.
+type dumped string
+
+// dump returns [dumped] values as-is, returning the [Dump] representation of v otherwise.
+func dump(tb TB, v any) string {
+	tb.Helper()
+
+	if d, ok := v.(dumped); ok {
+		return string(d)
+	}
+
+	return Dump(tb, v)
+}
+
 // Diff returns a diff between actual and expected.
 var Diff func(tb TB, actualName string, actual any, expectedName string, expected any) string = defaultDiff
 
@@ -55,8 +69,8 @@ var Diff func(tb TB, actualName string, actual any, expectedName string, expecte
 func defaultDiff(tb TB, actualName string, actual any, expectedName string, expected any) string {
 	tb.Helper()
 
-	a := strings.TrimRight(Dump(tb, actual), "\n") + "\n"
-	e := strings.TrimRight(Dump(tb, expected), "\n") + "\n"
+	a := strings.TrimRight(string(dump(tb, actual)), "\n") + "\n"
+	e := strings.TrimRight(string(dump(tb, expected)), "\n") + "\n"
 	d := diff.Diff(expectedName, []byte(e), actualName, []byte(a))
 	return string(d)
 }
