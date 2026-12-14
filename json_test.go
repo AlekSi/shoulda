@@ -5,7 +5,11 @@ import "testing"
 func TestBeEqualJSONf(t *testing.T) {
 	t.Run("Simple", func(t *testing.T) {
 		tt, lines := setup(t)
-		BeEqualJSONf(tt, `{"v": 42}`, `{"v": 13.0}`, "extra message: %s, %d", "foo", 67)
+		const actualJSON = ` { "v": 42 } `
+		const expectedJSON = ` { "v": 13.0 } `
+		actual := []byte(actualJSON)
+		expected := []byte(expectedJSON)
+		BeEqualJSONf(tt, actual, expected, "extra message: %s, %d", "foo", 67)
 
 		BeDeepEqual(t, lines(), []string{
 			`actual JSON is not equal to expected:`,
@@ -28,19 +32,29 @@ func TestBeEqualJSONf(t *testing.T) {
 			"extra message: foo, 67",
 			"FAIL",
 		})
+		BeDeepEqual(t, actual, []byte(actualJSON))
+		BeDeepEqual(t, expected, []byte(expectedJSON))
 	})
 
 	t.Run("Equal", func(t *testing.T) {
 		tt, lines := setup(t)
-		BeEqualJSONf(tt, ` { "n": 1e0, "s": "\u0061" } `, `{"s":"a","n":1}`, "extra message: %s, %d", "foo", 67)
+		const actualJSON = ` { "n": 1e0, "s": "\u0061" } `
+		const expectedJSON = `{"s":"a","n":1.000000000}`
+		actual := []byte(actualJSON)
+		expected := []byte(expectedJSON)
+		BeEqualJSONf(tt, actual, expected, "extra message: %s, %d", "foo", 67)
 
 		BeDeepEqual(t, lines(), []string{""})
+		BeDeepEqual(t, actual, []byte(actualJSON))
+		BeDeepEqual(t, expected, []byte(expectedJSON))
 	})
 
 	t.Run("Format", func(t *testing.T) {
 		tt, lines := setup(t)
-		actual := `{"z": true, "nested": {"v": 42, "n": -0}}`
-		expected := `{"nested": {"n": -0, "v": 13}, "z": true}`
+		const actualJSON = `{ "z": true, "nested": { "v": 42.000000, "n": -0.000000 } }`
+		const expectedJSON = `{ "nested": { "n": -0.000000, "v": 13.000000 }, "z": true }`
+		actual := []byte(actualJSON)
+		expected := []byte(expectedJSON)
 		BeEqualJSONf(tt, actual, expected, "extra message: %[2]d, %[1]s", "foo", 67)
 
 		BeDeepEqual(t, lines(), []string{
@@ -76,27 +90,41 @@ func TestBeEqualJSONf(t *testing.T) {
 			"extra message: 67, foo",
 			"FAIL",
 		})
+		BeDeepEqual(t, actual, []byte(actualJSON))
+		BeDeepEqual(t, expected, []byte(expectedJSON))
 	})
 
 	t.Run("InvalidActual", func(t *testing.T) {
 		tt, lines := setup(t)
-		BeEqualJSONf(tt, `{"v":`, `{"v": 13}`, "extra message: %s, %d", "foo", 67)
+		const actualJSON = `{"v":`
+		const expectedJSON = `{"v": 13}`
+		actual := []byte(actualJSON)
+		expected := []byte(expectedJSON)
+		BeEqualJSONf(tt, actual, expected, "extra message: %s, %d", "foo", 67)
 
 		BeDeepEqual(t, lines(), []string{
 			`can't canonicalize actual JSON: jsontext: unexpected EOF within "/v" after offset 5`,
 			`extra message: foo, 67`,
 			`FAIL`,
 		})
+		BeDeepEqual(t, actual, []byte(actualJSON))
+		BeDeepEqual(t, expected, []byte(expectedJSON))
 	})
 
 	t.Run("InvalidExpected", func(t *testing.T) {
 		tt, lines := setup(t)
-		BeEqualJSONf(tt, `{"v": 42}`, `{"v":`, "extra message: %s, %d", "foo", 67)
+		const actualJSON = ` { "v": 42 } `
+		const expectedJSON = `{"v":`
+		actual := []byte(actualJSON)
+		expected := []byte(expectedJSON)
+		BeEqualJSONf(tt, actual, expected, "extra message: %s, %d", "foo", 67)
 
 		BeDeepEqual(t, lines(), []string{
 			`can't canonicalize expected JSON: jsontext: unexpected EOF within "/v" after offset 5`,
 			"extra message: foo, 67",
 			"FAIL",
 		})
+		BeDeepEqual(t, actual, []byte(actualJSON))
+		BeDeepEqual(t, expected, []byte(expectedJSON))
 	})
 }

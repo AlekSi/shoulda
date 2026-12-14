@@ -84,6 +84,7 @@ func main() {
 		"errors_test.go",
 		"funcs_examples_test.go",
 		"funcs_test.go",
+		"json_examples_test.go",
 		"json_test.go",
 		"values_examples_test.go",
 		"values_test.go",
