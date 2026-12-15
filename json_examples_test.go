@@ -26,8 +26,8 @@ func ExampleBeEqualJSONf() {
 }
 
 func ExampleBeEqualJSONf_equal() {
-	actual := ` { "n": 1e0, "s": "\u0061" } `
-	expected := `{"s":"a","n":1}`
+	actual := ` { "n": 1e0, "s": "\u0061", "i": 9007199254740992 } `
+	expected := `{"i":9007199254740993,"s":"a","n":1.000000000}`
 	BeEqualJSONf(t, actual, expected, "extra message: %s, %d", "foo", 67)
 
 	// Output:
