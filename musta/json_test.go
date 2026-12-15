@@ -40,8 +40,8 @@ func TestBeEqualJSONf(t *testing.T) {
 
 	t.Run("Equal", func(t *testing.T) {
 		tt, lines := setup(t)
-		const actualJSON = ` { "n": 1e0, "s": "\u0061" } `
-		const expectedJSON = `{"s":"a","n":1.000000000}`
+		const actualJSON = ` { "n": 1e0, "s": "\u0061", "i": 9007199254740992 } `
+		const expectedJSON = `{"i":9007199254740993,"s":"a","n":1.000000000}`
 		actual := []byte(actualJSON)
 		expected := []byte(expectedJSON)
 		BeEqualJSONf(tt, actual, expected, "extra message: %s, %d", "foo", 67)
